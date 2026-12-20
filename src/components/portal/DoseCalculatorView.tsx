@@ -245,13 +245,13 @@ export function DoseCalculatorView() {
             <div className="mt-5 space-y-6">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-[#14532D]/20 bg-[#14532D] p-4 text-white">
-                  <p className="text-xs font-medium text-emerald-100">
+                  <p className="text-xs font-medium text-emerald-50">
                     Envases cerrados
                   </p>
                   <p className="tabular-data mt-1 text-3xl font-bold">
                     {calculation.result.containersNeeded}
                   </p>
-                  <p className="mt-1 text-xs text-emerald-100/90">
+                  <p className="mt-1 text-xs text-emerald-100">
                     × {formatNumber(calculation.result.containerSize, 2)}{" "}
                     {calculation.result.unit}
                   </p>
@@ -261,11 +261,12 @@ export function DoseCalculatorView() {
                   <p className="text-xs font-medium text-[#4B5563]">
                     Costo total compra
                   </p>
-                  <p className="tabular-data mt-1 text-2xl font-bold text-[#111814]">
+                  <p className="tabular-data mt-1 whitespace-nowrap text-xl font-bold text-[#111814] xl:text-2xl">
                     {formatUsd(calculation.result.totalCostUsd, 2)}
                   </p>
                   <p className="mt-1 text-xs text-[#4B5563]">
-                    Envases cerrados
+                    {calculation.result.containersNeeded} env. × USD{" "}
+                    {formatNumber(calculation.result.pricePerContainerUsd, 2)}
                   </p>
                 </div>
 
@@ -273,7 +274,7 @@ export function DoseCalculatorView() {
                   <p className="text-xs font-medium text-[#4B5563]">
                     Costo real por ha
                   </p>
-                  <p className="tabular-data mt-1 text-2xl font-bold text-[#15803D]">
+                  <p className="tabular-data mt-1 whitespace-nowrap text-xl font-bold text-[#15803D] xl:text-2xl">
                     {formatUsd(calculation.result.costPerHaUsd, 2)}
                   </p>
                   <p className="mt-1 text-xs text-[#4B5563]">por hectárea</p>

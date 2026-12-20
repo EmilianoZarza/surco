@@ -53,7 +53,7 @@ export function evaluateSprayWindow(input: SprayConditions): SprayWindowResult {
     {
       id: "wind",
       label: "Viento",
-      valueLabel: `${roundTo(parsed.windKmh, 1)} km/h`,
+      valueLabel: `${formatNumber(roundTo(parsed.windKmh, 1), 1)} km/h`,
       ruleLabel: `< ${SPRAY_RULES.maxWindKmh} km/h`,
       ok: windOk,
       severity: windOk
@@ -65,7 +65,7 @@ export function evaluateSprayWindow(input: SprayConditions): SprayWindowResult {
     {
       id: "rain",
       label: "Lluvia próximas 3 h",
-      valueLabel: `${roundTo(parsed.rainNext3hMm, 1)} mm`,
+      valueLabel: `${formatNumber(roundTo(parsed.rainNext3hMm, 1), 1)} mm`,
       ruleLabel: "0 mm",
       ok: rainOk,
       severity: rainOk ? "optimal" : "blocked",
@@ -73,7 +73,7 @@ export function evaluateSprayWindow(input: SprayConditions): SprayWindowResult {
     {
       id: "temperature",
       label: "Temperatura",
-      valueLabel: `${roundTo(parsed.temperatureC, 1)} °C`,
+      valueLabel: `${formatNumber(roundTo(parsed.temperatureC, 1), 1)} °C`,
       ruleLabel: `< ${SPRAY_RULES.maxTempC} °C`,
       ok: tempOk,
       severity: tempOk
@@ -85,7 +85,7 @@ export function evaluateSprayWindow(input: SprayConditions): SprayWindowResult {
     {
       id: "humidity",
       label: "Humedad relativa",
-      valueLabel: `${roundTo(parsed.humidityPct, 0)} %`,
+      valueLabel: `${formatNumber(roundTo(parsed.humidityPct, 0), 0)} %`,
       ruleLabel: `> ${SPRAY_RULES.minHumidityPct} %`,
       ok: humidityOk,
       severity: humidityOk
@@ -98,21 +98,23 @@ export function evaluateSprayWindow(input: SprayConditions): SprayWindowResult {
 
   const reasons: string[] = [];
   if (!windOk) {
-    reasons.push(`Viento alto (${roundTo(parsed.windKmh, 1)} km/h): riesgo de deriva.`);
+    reasons.push(
+      `Viento alto (${formatNumber(roundTo(parsed.windKmh, 1), 1)} km/h): riesgo de deriva.`
+    );
   }
   if (!rainOk) {
     reasons.push(
-      `Lluvia prevista (${roundTo(parsed.rainNext3hMm, 1)} mm en 3 h): riesgo de lavado.`
+      `Lluvia prevista (${formatNumber(roundTo(parsed.rainNext3hMm, 1), 1)} mm en 3 h): riesgo de lavado.`
     );
   }
   if (!tempOk) {
     reasons.push(
-      `Temperatura elevada (${roundTo(parsed.temperatureC, 1)} °C): mayor evaporación.`
+      `Temperatura elevada (${formatNumber(roundTo(parsed.temperatureC, 1), 1)} °C): mayor evaporación.`
     );
   }
   if (!humidityOk) {
     reasons.push(
-      `Humedad baja (${roundTo(parsed.humidityPct, 0)} %): gotas expuestas a evaporación.`
+      `Humedad baja (${formatNumber(roundTo(parsed.humidityPct, 0), 0)} %): gotas expuestas a evaporación.`
     );
   }
 

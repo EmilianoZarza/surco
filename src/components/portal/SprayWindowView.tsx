@@ -119,7 +119,11 @@ export function SprayWindowView({ initialForecast }: SprayWindowViewProps) {
       </div>
 
       {/* Main status banner */}
-      <div className={`rounded-xl border p-6 ${bannerStyle.bg}`}>
+      <div
+        className={`rounded-xl border p-6 transition-opacity ${
+          loading ? "opacity-60" : "opacity-100"
+        } ${bannerStyle.bg}`}
+      >
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div className="flex items-start gap-3">
             <BannerIcon

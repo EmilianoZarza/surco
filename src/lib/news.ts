@@ -45,7 +45,7 @@ export const INITIAL_AGRO_NEWS: readonly AgroNewsItem[] = [
     source: "Alerta Agrometeorológica",
     publishedAt: "2026-12-20",
     readTimeMin: 2,
-    highlight: "sprayWindowOk",
+    highlight: "Ventana de aplicación",
   },
   {
     id: "monitoreo-chicharrita-maiz",

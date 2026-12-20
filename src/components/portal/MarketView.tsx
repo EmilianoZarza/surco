@@ -75,7 +75,7 @@ export function MarketView({ initialData }: MarketViewProps) {
                   Dólar {quote.name}
                 </span>
                 <span className="tabular-data rounded-md bg-[#F7F6F1] px-2 py-0.5 text-[11px] font-medium text-[#4B5563]">
-                  Brecha {formatNumber(quote.spreadPct, 2)} %
+                  Spread {formatNumber(quote.spreadPct, 2)} %
                 </span>
               </div>
 
