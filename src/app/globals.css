@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surco-green: #14532d;
+  --color-surco-green-hover: #0f3f22;
+  --color-surco-accent: #16a34a;
+  --color-surco-bg: #f7f6f1;
+  --color-surco-surface: #ffffff;
+  --color-surco-border: #e2e5df;
+  --color-surco-ink: #111814;
+  --color-surco-muted: #4b5563;
+  --color-surco-ok: #15803d;
+  --color-surco-warn: #d97706;
+  --color-surco-danger: #dc2626;
+  --color-surco-info: #0f766e;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f7f6f1;
+    color: #111814;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f6f1;
+    color: #111814;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surco-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e5df;
+  border-radius: 12px;
+}
+
+.surco-btn-primary {
+  background-color: #14532d;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.surco-btn-primary:hover {
+  background-color: #0f3f22;
+}
+
+.surco-btn-secondary {
+  background-color: #ffffff;
+  color: #111814;
+  border: 1px solid #e2e5df;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.surco-btn-secondary:hover {
+  border-color: #14532d;
+  background-color: #f2f5f1;
+}
