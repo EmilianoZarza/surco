@@ -39,7 +39,10 @@ export default function SuiteOverviewPage() {
           </p>
         </div>
 
-        <Link href="/precios" className="surco-btn-primary px-4 py-2 text-sm">
+        <Link
+          href="/precios"
+          className="surco-btn-primary shrink-0 whitespace-nowrap px-4 py-2 text-sm"
+        >
           Activar plan B2B
         </Link>
       </div>

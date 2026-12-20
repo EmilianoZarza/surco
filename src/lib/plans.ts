@@ -13,8 +13,10 @@ export interface PricingPlan {
   features: string[];
 }
 
-export const WHATSAPP_DEMO_URL =
-  "https://wa.me/5491100000000?text=Hola%20Emiliano%2C%20quiero%20conocer%20Surco%20Suite%20para%20mi%20campo%20o%20agronom%C3%ADa.";
+const WHATSAPP_NUMBER =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "5491100000000";
+
+export const WHATSAPP_DEMO_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%20Emiliano%2C%20quiero%20conocer%20Surco%20Suite%20para%20mi%20campo%20o%20agronom%C3%ADa.`;
 
 export const PRICING_PLANS: readonly PricingPlan[] = [
   {
