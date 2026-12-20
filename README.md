@@ -9,7 +9,7 @@
 **El sistema operativo del campo argentino.**  
 Plataforma AgTech unificada en dos capas: **portal público gratuito** (datos de mercado, clima, ventana de pulverización, noticias y calculadoras) + **suite operativa B2B paga** (remitos con IA, comparador de compras, stock inmutable, cuenta corriente y ventas por WhatsApp).
 
-> 🚧 **Estado:** Arquitectura y marca definidas (`v0.1.0` en desarrollo).
+> ✅ **Estado:** Fase 1 (`v0.1.0`) completada y verificada en CI — Portal público + cascarón navegable de Suite B2B.
 
 ---
 
@@ -49,9 +49,21 @@ Panel unificado con login, multiempresa y roles para agronomías y administracio
 - **Vitest** + **Playwright** + **Vercel** + GitHub Actions
 - **Mercado Pago** (suscripciones ARS) / **Stripe** (USD) en fase de monetización
 
+## Desarrollo local
+
+```bash
+npm ci
+npm run dev      # http://localhost:3000
+npm run typecheck
+npm test         # Vitest (22 tests sin llamadas reales a red)
+npm run build
+```
+
+No se requieren API keys ni secretos para compilar o correr los tests: `/api/market` y `/api/weather` usan DolarApi y Open-Meteo con caché TTL, timeout y fallback seguro.
+
 ## Roadmap
 
-- [ ] **Fase 1 — MVP Portal + Hub:** Landing, marca Surco, datos en vivo (dólar + ventana de pulverización), calculadora de dosis y navegación unificada a los módulos.
+- [x] **Fase 1 — MVP Portal + Hub:** Landing, marca Surco, datos en vivo (dólar + ventana de pulverización), calculadora de dosis y navegación unificada a los módulos.
 - [ ] **Fase 2 — Suite integrada:** Auth multiempresa, roles y unificación de `Scan`, `Quote`, `Stock` y `Dex` bajo un mismo dashboard.
 - [ ] **Fase 3 — Noticias + Alertas + Monetización:** Curaduría diaria con IA, alertas por mail/WhatsApp, planes Free / Pro / Empresa y cobro recurrente.
 
