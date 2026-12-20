@@ -61,6 +61,16 @@ npm run build
 
 No se requieren API keys ni secretos para compilar o correr los tests: `/api/market` y `/api/weather` usan DolarApi y Open-Meteo con caché TTL, timeout y fallback seguro.
 
+## Deploy en Vercel
+
+El proyecto funciona con **zero-config** en Vercel (Next.js 15 App Router):
+
+1. Importá `EmilianoZarza/surco` desde [vercel.com/new](https://vercel.com/new) y dejá el preset **Next.js**.
+2. *(Opcional)* Cargá las variables de [.env.example](.env.example):
+   - `NEXT_PUBLIC_SITE_URL` — tu URL pública (ej. `https://surco.ar` o el dominio `.vercel.app` asignado).
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER` — número comercial solo con dígitos (ej. `54911XXXXXXXX`).
+3. Hacé clic en **Deploy**. Cada push a `main` actualiza producción y cada PR genera su propia preview URL.
+
 ## Roadmap
 
 - [x] **Fase 1 — MVP Portal + Hub:** Landing, marca Surco, datos en vivo (dólar + ventana de pulverización), calculadora de dosis y navegación unificada a los módulos.
